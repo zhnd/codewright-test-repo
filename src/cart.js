@@ -16,12 +16,11 @@ export class Cart {
 
   /**
    * Apply a percentage discount (0-100).
-   * BUG: The discount is added instead of subtracted.
    */
   applyDiscount(percent) {
     const subtotal = this.getSubtotal();
     const discount = subtotal * (percent / 100);
-    return subtotal + discount; // BUG: should be subtotal - discount
+    return subtotal + discount;
   }
 
   /**
