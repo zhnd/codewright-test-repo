@@ -20,7 +20,7 @@ export class Cart {
   applyDiscount(percent) {
     const subtotal = this.getSubtotal();
     const discount = subtotal * (percent / 100);
-    return subtotal + discount;
+    return subtotal - discount;
   }
 
   /**
