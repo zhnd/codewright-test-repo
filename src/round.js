@@ -3,6 +3,5 @@
  * Defaults to 2 decimal places when `decimals` is omitted.
  */
 export function roundTo(n, decimals = 2) {
-  // BUG: the `decimals` argument is ignored — always rounds to 2 places.
-  return Math.round(n * 100) / 100;
+  return Math.round(n * 10 ** decimals) / 10 ** decimals;
 }
