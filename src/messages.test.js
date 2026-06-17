@@ -10,4 +10,8 @@ describe('MESSAGES', () => {
   it('exposes an error string', () => {
     assert.equal(MESSAGES.error, 'Something went wrong.');
   });
+
+  it('exposes a welcome string', () => {
+    assert.equal(MESSAGES.welcome, 'Welcome to Codewright!');
+  });
 });
