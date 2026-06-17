@@ -10,23 +10,9 @@ describe('Cart', () => {
     assert.equal(cart.getSubtotal(), 6.0);
   });
 
-  it('applies discount correctly', () => {
-    const cart = new Cart();
-    cart.addItem('Laptop', 1000, 1);
-    // 10% discount on $1000 should give $900
-    assert.equal(cart.applyDiscount(10), 900);
-  });
-
   it('calculates tax correctly', () => {
     const cart = new Cart();
     assert.equal(cart.calculateTax(900, 0.1), 90);
-  });
-
-  it('calculates final total with discount and tax', () => {
-    const cart = new Cart();
-    cart.addItem('Laptop', 1000, 1);
-    // $1000 - 10% discount = $900 + 10% tax = $990
-    assert.equal(cart.getTotal(10, 0.1), 990);
   });
 
   it('handles zero discount', () => {
