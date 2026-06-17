@@ -5,6 +5,6 @@ export function paginate(totalItems, pageSize) {
   return {
     totalItems,
     pageSize,
-    totalPages: Math.floor(totalItems / pageSize),
+    totalPages: Math.ceil(totalItems / pageSize),
   };
 }
