@@ -17,4 +17,8 @@ describe('paginate', () => {
     assert.equal(r.pageSize, 10);
     assert.equal(r.totalPages, 3);
   });
+
+  it('rounds up for a partial last page', () => {
+    assert.equal(paginate(21, 10).totalPages, 3);
+  });
 });
