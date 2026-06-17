@@ -14,4 +14,8 @@ describe('median', () => {
   it('sorts before picking', () => {
     assert.equal(median([9, 1, 5, 3, 8]), 5);
   });
+
+  it('averages the two middle values for even-length lists', () => {
+    assert.equal(median([1, 2, 3, 4]), 2.5);
+  });
 });
