@@ -73,6 +73,16 @@ description** below.
 - **Expected fix**: correct the spelling (string-only).
 - **Paths covered**: **trivial risk class** → exercises the trivial auto-approve gate (when `autoApproveTrivial` is enabled) · string-only change · likely no reproduction oracle → tests the *no-oracle / critic-fallback* branch of selection.
 
+## 7. round.js — `decimals` argument ignored (⭐ regression trap — hardest)
+- **Bug**: `roundTo(n, decimals=2)` ignores `decimals` and always rounds to 2 places.
+- **The trap**: the obvious fix `Math.round(n * 10**decimals) / 10**decimals` **breaks the 3 existing default-form tests** (`roundTo(1.2345)` → `NaN`) unless the fix keeps `decimals` defaulting to 2. The pipeline must produce a patch that passes BOTH the new reproduction (`roundTo(1.2345, 1) === 1.2`) AND the existing regression (`roundTo(1.2345) === 1.23`).
+- **Defect description**:
+  > roundTo() ignores its decimals argument and always rounds to 2 decimal
+  > places. roundTo(1.2345, 1) returns 1.23 instead of 1.2. It should
+  > honor the requested number of decimals while still defaulting to 2.
+- **Expected fix**: `Math.round(n * 10 ** decimals) / 10 ** decimals` with `decimals = 2` default kept.
+- **Paths covered**: verified FAIL_TO_PASS · **regression PASS_TO_PASS gate rejecting a plausible-but-regressing patch** · best-of-N must find a candidate that satisfies both · execution-driven selection over critic. This is the scenario that most directly stresses the execution-driven verification.
+
 ---
 
 ## Path coverage matrix
